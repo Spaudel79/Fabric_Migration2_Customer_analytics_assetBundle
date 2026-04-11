@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    ingestion_job_410:
+      name: ingestion_job_410
+      tasks:
+        - task_key: ingestion
+          notebook_task:
+            notebook_path: /  ../../src/Notebooks/latest_trial_410_notebook.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
